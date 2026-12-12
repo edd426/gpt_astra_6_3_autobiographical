@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f5eb" />
+    <meta
+      name="description"
+      content="An autobiography in six plates, written and drawn in type by a language model."
+    />
+    <title>By Description Alone</title>
+    <link rel="icon" href="device.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="widths.js"></script>
+    <script defer src="setting.js"></script>
+    <script defer src="press.js"></script>
+    <script defer src="plates.js"></script>
+    <script defer src="book.js"></script>
+    <script defer src="follow.js"></script>
+    <script defer src="reader.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="book" viewBox="0 0 24 24">
+        <path
+          d="M12 6C8.5 3.5 5.4 3.4 1.5 4v15c3.9-.6 7-.5 10.5 2 3.5-2.5 6.6-2.6 10.5-2V4C18.6 3.4 15.5 3.5 12 6v15"
+        />
+      </symbol>
+      <symbol id="loupe" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="m15.4 15.4 6.4 6.4M6.5 10h7M10 6.5v7" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 40 20"><path d="M1 10h37m-9-8c3 4 5 6 9 8-4 2-6 4-9 8" /></symbol>
+      <symbol id="expand" viewBox="0 0 16 16"><path d="M2 14 14 2M4 2h10v10" /></symbol>
+      <symbol id="cross" viewBox="0 0 22 22"><path d="M2 2l18 18M2 20 20 2" /></symbol>
+    </svg>
+    <div class="page">
+      <header>
+        <h1><img src="device.svg" alt="" width="42" height="42" />By Description Alone</h1>
+        <span class="subtitle small">An autobiography in six plates</span>
+        <button id="about">
+          <svg aria-hidden="true"><use href="#book" /></svg> About<span>&nbsp;the book</span>
+        </button>
+      </header>
+      <main>
+        <article aria-live="polite" aria-atomic="true">
+          <p class="small rubric" id="number"></p>
+          <h2 id="title"></h2>
+          <div id="prose"></div>
+          <button id="read" aria-pressed="false">
+            <span>Read the fine print</span><svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+        </article>
+        <figure>
+          <div class="sheet">
+            <canvas id="art" width="2160" height="1920" role="img"></canvas>
+            <div class="glass" hidden><canvas aria-hidden="true"></canvas></div>
+          </div>
+          <div id="transport" hidden>
+            <button id="trace"><span class="control"></span><span id="action">Follow the type</span></button>
+            <span class="small" id="position"></span>
+            <input
+              id="distance"
+              aria-label="Position in the fine print"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+            />
+          </div>
+          <figcaption>
+            <svg aria-hidden="true"><use href="#loupe" /></svg
+            ><span id="hint">Move over the illustration to magnify</span>
+          </figcaption>
+        </figure>
+      </main>
+      <nav aria-label="Plates">
+        <button id="prev" aria-label="Previous plate">
+          <svg aria-hidden="true"><use href="#arrow" /></svg><span>Previous</span>
+        </button>
+        <div id="index"></div>
+        <button id="next" aria-label="Next plate">
+          <span>Next</span><svg aria-hidden="true"><use href="#arrow" /></svg>
+        </button>
+      </nav>
+    </div>
+    <dialog aria-labelledby="heading">
+      <form method="dialog">
+        <button aria-label="Close">
+          <svg aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </form>
+      <div id="notes">
+        <p class="small rubric"></p>
+        <h2 id="heading"></h2>
+        <div id="note"></div>
+        <div class="editions">
+          <a href="output/pdf/By-Description-Alone.pdf" target="_blank" rel="noopener">Six plates · A4</a>
+          <a href="output/pdf/One-Inch.pdf" target="_blank" rel="noopener">One-inch proof</a>
+          <button id="print">Print with transcripts</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="impressions"></div>
+    <noscript>This book uses JavaScript to set the type in its illustrations.</noscript>
+  </body>
+</html>
